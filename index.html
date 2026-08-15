@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>first-deploy — my first GitHub Pages site</title>
+  <meta name="description" content="A small site built from three plain files, deployed live with GitHub Pages.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">› first-deploy</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#build">Build</a>
+        <a href="#try">Try it</a>
+        <a href="#notes">Notes</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+        <button id="menuToggle" class="icon-btn menu-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content reveal">
+        <p class="eyebrow terminal-eyebrow">$ git push origin main<span class="cursor"></span></p>
+        <h1>This page didn't exist an hour ago.</h1>
+        <p class="hero-subtitle">Now it's a real, working website — built from three plain files, and hosted for free by GitHub.</p>
+        <a href="#build" class="btn btn-primary">See how it's built ↓</a>
+      </div>
+    </section>
+
+    <section id="graph" class="graph-section reveal">
+      <p class="eyebrow">// every square is a commit</p>
+      <h2>GitHub remembers everything you build</h2>
+      <div class="commit-graph" id="commitGraph"></div>
+      <p class="graph-caption">This is what GitHub's real contribution graph looks like — one square lights up every time you push code. Yours starts the moment you upload these files.</p>
+    </section>
+
+    <section id="build" class="build reveal">
+      <p class="eyebrow">// the pipeline</p>
+      <h2>What's actually running this page</h2>
+      <div class="build-grid">
+        <div class="build-card">
+          <span class="build-step">01</span>
+          <h3>index.html</h3>
+          <p>The structure. Every heading, button and section starts here.</p>
+        </div>
+        <div class="build-card">
+          <span class="build-step">02</span>
+          <h3>style.css</h3>
+          <p>The look. Colors, spacing, fonts, and the animation you just saw.</p>
+        </div>
+        <div class="build-card">
+          <span class="build-step">03</span>
+          <h3>script.js</h3>
+          <p>The behavior. The theme toggle, the graph, and the notes box all run on this.</p>
+        </div>
+        <div class="build-card">
+          <span class="build-step">04</span>
+          <h3>GitHub Pages</h3>
+          <p>The hosting. Push these files to a repo, flip one setting, and it's live for free.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="try" class="try-section reveal">
+      <p class="eyebrow">// live in your browser</p>
+      <h2>This button is running real JavaScript</h2>
+      <p class="try-intro">Nothing below is written into the page. script.js is picking one of these at random, right now.</p>
+      <p class="fact-text" id="factText">Click the button to run it.</p>
+      <button id="factButton" class="btn btn-primary">Run it</button>
+    </section>
+
+    <section id="notes" class="notes reveal">
+      <p class="eyebrow">// saved in your browser, not on a server</p>
+      <h2>Leave a note for future you</h2>
+      <p class="notes-intro">Type something and save it, then refresh the page — it'll still be there.</p>
+      <form id="noteForm" class="note-form">
+        <input type="text" id="noteInput" placeholder="Write a short note..." aria-label="Write a note" maxlength="120" required>
+        <button type="submit" class="btn btn-primary">Save note</button>
+      </form>
+      <div id="notesList" class="notes-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>› first-deploy — built with HTML, CSS &amp; JavaScript. Hosted free by GitHub Pages © <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
